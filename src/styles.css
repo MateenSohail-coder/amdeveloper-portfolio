@@ -1,0 +1,252 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@custom-variant dark (&:is([data-theme="dark"] *));
+@theme inline {
+    --color-surface: var(--surface-base);
+    --color-surface-raised: var(--surface-raised);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-border-subtle: var(--border-subtle);
+    --color-accent: var(--accent);
+    --color-accent-ink: var(--accent-ink);
+    --color-status-positive: var(--status-positive);
+    --color-status-positive-bg: var(--status-positive-bg);
+    --color-overlay-scrim: var(--overlay-scrim);
+    --font-display: "Syne", sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --radius-control: 8px;
+    --radius-card: 14px;
+    --radius-panel: 16px;
+    --radius-pill: 100px;
+    --shadow-nav: 0 4px 24px rgba(0, 0, 0, 0.10);
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 10px rgba(0, 0, 0, 0.04);
+    --ease-signature: cubic-bezier(0.65, 0, 0.35, 1);
+    /* shadcn token compat (kept so ui/* primitives still resolve) */
+    --color-background: var(--surface-base);
+    --color-foreground: var(--ink);
+    --color-card: var(--surface-raised);
+    --color-card-foreground: var(--ink);
+    --color-popover: var(--surface-raised);
+    --color-popover-foreground: var(--ink);
+    --color-primary: var(--accent);
+    --color-primary-foreground: var(--accent-ink);
+    --color-secondary: var(--surface-raised);
+    --color-secondary-foreground: var(--ink);
+    --color-muted: var(--surface-raised);
+    --color-muted-foreground: var(--ink-muted);
+    --color-accent-foreground: var(--accent-ink);
+    --color-destructive: oklch(0.577 0.245 27.325);
+    --color-destructive-foreground: #fff;
+    --color-border: var(--border-subtle);
+    --color-input: var(--border-subtle);
+    --color-ring: var(--accent);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --radius-xl: 16px;
+}
+
+:root {
+    --surface-base: #f0ede5;
+    --surface-raised: #f5f3ec;
+    --ink: #0c0c0b;
+    --ink-muted: #5b5a57;
+    --border-subtle: rgba(12, 12, 11, 0.09);
+    --accent: #5b5bf5;
+    --accent-ink: #ffffff;
+    --status-positive: #006e2d;
+    --status-positive-bg: rgba(0, 110, 45, 0.12);
+    --overlay-scrim: rgba(240, 237, 229, 0.96);
+}
+
+[data-theme="dark"] {
+    --surface-base: #0c0c0b;
+    --surface-raised: #161614;
+    --ink: #edede8;
+    --ink-muted: #8c8a85;
+    --border-subtle: rgba(237, 237, 232, 0.09);
+    --accent: #7b7bff;
+    --accent-ink: #0c0c0b;
+    --status-positive: #2fdb7a;
+    --status-positive-bg: rgba(47, 219, 122, 0.16);
+    --overlay-scrim: rgba(12, 12, 11, 0.96);
+}
+
+@layer base {
+    * {
+        border-color: var(--border-subtle);
+    }
+    html {
+        font-family: var(--font-body);
+        background-color: var(--surface-base);
+        color: var(--ink);
+    }
+    body {
+        background-color: var(--surface-base);
+        color: var(--ink);
+        font-family: var(--font-body);
+        transition: background-color 400ms var(--ease-signature), color 400ms var(--ease-signature);
+        -webkit-font-smoothing: antialiased;
+    }
+     ::selection {
+        background: var(--accent);
+        color: var(--accent-ink);
+    }
+     :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
+
+/* Typography utilities */
+
+@utility text-display-hero {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(56px, 11vw, 153.6px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+}
+
+@utility text-display-l {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 7vw, 102.4px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+}
+
+@utility text-heading-section {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.017em;
+}
+
+@utility text-heading-card {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+@utility text-nav-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+}
+
+@utility text-body-lead {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(18px, 1.5vw, 21.76px);
+    line-height: 1.45;
+}
+
+@utility text-eyebrow {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+@utility text-badge {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@utility text-caption {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+@utility shadow-nav {
+    box-shadow: var(--shadow-nav);
+}
+
+@utility shadow-card {
+    box-shadow: var(--shadow-card);
+}
+
+@keyframes pulse-dot {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.6);
+        opacity: 0.35;
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* For Firefox */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #7b7bff transparent;
+}
+
+
+/* For Chrome, Edge, Safari (WebKit) */
+
+* {
+    scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 0;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #7b7bff;
+    border-radius: 0;
+}
+
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
