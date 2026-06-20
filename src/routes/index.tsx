@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowUpRight, VerifiedIcon } from "lucide-react";
 import { AvailableBadge } from "@/components/AvailableBadge";
