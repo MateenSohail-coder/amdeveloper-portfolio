@@ -1,11 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
 import { Footer } from "@/components/Footer";
 import { VerifiedIcon } from "lucide-react";
 
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -61,21 +58,37 @@ function About() {
   const timelineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      const items = timelineRef.current?.querySelectorAll<HTMLElement>("[data-tl-item]");
-      items?.forEach((el) => {
-        gsap.from(el, {
-          opacity: 0,
-          x: -30,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%" },
+
+    let ctx: { revert: () => void } | undefined;
+
+    (async () => {
+      const gsapMod = await import("gsap");
+      const ScrollTriggerMod: any = await import("gsap/ScrollTrigger");
+      const ScrollTrigger =
+        ScrollTriggerMod.ScrollTrigger ?? ScrollTriggerMod.default ?? ScrollTriggerMod;
+
+      const { gsap } = gsapMod as any;
+      gsap.registerPlugin(ScrollTrigger);
+
+      ctx = gsap.context(() => {
+        const items = timelineRef.current?.querySelectorAll<HTMLElement>("[data-tl-item]");
+        items?.forEach((el) => {
+          gsap.from(el, {
+            opacity: 0,
+            x: -30,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 85%" },
+          });
         });
-      });
-    }, timelineRef);
-    return () => ctx.revert();
+      }, timelineRef);
+    })();
+
+    return () => ctx?.revert();
   }, []);
+
 
   return (
     <>
